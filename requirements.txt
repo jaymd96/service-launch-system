@@ -1,0 +1,11 @@
+# SLS Deployment System Requirements
+
+# Core dependencies
+click>=8.0.0
+pyyaml>=6.0
+toml>=0.10.0
+
+# Optional: for development
+pytest>=7.0.0
+black>=22.0.0
+mypy>=1.0.0

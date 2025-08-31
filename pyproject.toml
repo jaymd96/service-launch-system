@@ -1,0 +1,47 @@
+
+[project]
+name = "service-launch-system"
+version = "1.0.0"
+description = "Service Launch System - Build, deploy, and manage services on macOS"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.0.0",
+    "pyyaml>=6.0",
+    "toml>=0.10.0",
+]
+
+[project.scripts]
+sls = "service_launch_system.cli.main:cli"
+sls-claude = "service_launch_system.claude_subagent:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "mypy>=1.0.0",
+    "ruff>=0.1.0",
+    "doit>=0.36.0",
+    "build>=0.10.0",
+    "twine>=4.0.0",
+    "safety>=2.3.0",
+    "bandit>=1.7.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
